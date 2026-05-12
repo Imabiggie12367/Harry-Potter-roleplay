@@ -1,0 +1,122 @@
+python wizard_game.py
+🎮 THE GAME (FULL CODE)
+import random
+
+# --- PLAYER DATA ---
+player = {
+    "name": "Wizard",
+    "level": 1,
+    "xp": 0,
+    "coins": 50,
+    "pet": None,
+    "location": "Academy"
+}
+
+pets = ["Owl", "Wolf", "Dragon"]
+
+locations = ["Academy", "Arcane Market", "Forbidden Forest"]
+
+# --- FUNCTIONS ---
+
+def show_stats():
+    print("\n✨ STATS ✨")
+    for k, v in player.items():
+        print(f"{k}: {v}")
+    print()
+
+def level_up():
+    if player["xp"] >= player["level"] * 50:
+        player["xp"] = 0
+        player["level"] += 1
+        print(f"\n🌟 LEVEL UP! You are now level {player['level']} 🌟")
+
+def explore():
+    print("\n🌲 You explore the area...")
+    event = random.choice(["xp", "coins", "nothing"])
+
+    if event == "xp":
+        gain = random.randint(10, 25)
+        player["xp"] += gain
+        print(f"You found magic energy! +{gain} XP")
+
+    elif event == "coins":
+        gain = random.randint(10, 30)
+        player["coins"] += gain
+        print(f"You found enchanted coins! +{gain} coins")
+
+    else:
+        print("Nothing happened... a quiet magical breeze passes.")
+
+    level_up()
+
+def shop():
+    print("\n🏪 Arcane Market Shop")
+    print("1. Buy Pet (50 coins)")
+    print("2. Leave")
+
+    choice = input("> ")
+
+    if choice == "1":
+        if player["coins"] >= 50:
+            player["coins"] -= 50
+            pet = random.choice(pets)
+            player["pet"] = pet
+            print(f"\n🐾 You adopted a {pet}!")
+        else:
+            print("Not enough coins!")
+
+def travel():
+    print("\n🌍 Travel Locations:")
+    for i, loc in enumerate(locations):
+        print(f"{i+1}. {loc}")
+
+    choice = input("> ")
+
+    if choice in ["1", "2", "3"]:
+        player["location"] = locations[int(choice)-1]
+        print(f"\n✨ You traveled to {player['location']}!")
+
+        if player["location"] == "Forbidden Forest":
+            danger = random.choice(["safe", "danger"])
+            if danger == "danger":
+                loss = random.randint(10, 20)
+                player["xp"] = max(0, player["xp"] - loss)
+                print("⚠️ Magical creature attacked you! You lost XP!")
+
+def help_menu():
+    print("""
+🪄 COMMANDS:
+1 - Explore
+2 - Shop
+3 - Travel
+4 - Stats
+5 - Help
+6 - Quit
+""")
+
+# --- GAME START ---
+print("🧙‍♀️ Welcome to Wizard RPG!")
+player["name"] = input("Enter your wizard name: ")
+
+help_menu()
+
+# --- GAME LOOP ---
+while True:
+    print(f"\n📍 Location: {player['location']}")
+    cmd = input("Choose action: ")
+
+    if cmd == "1":
+        explore()
+    elif cmd == "2":
+        shop()
+    elif cmd == "3":
+        travel()
+    elif cmd == "4":
+        show_stats()
+    elif cmd == "5":
+        help_menu()
+    elif cmd == "6":
+        print("✨ Goodbye, young wizard ✨")
+        break
+    else:
+        print("Invalid command!")
